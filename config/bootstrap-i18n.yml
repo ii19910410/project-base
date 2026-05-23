@@ -1,0 +1,18 @@
+###
+### i18n动态配置示例
+### common标识默认配置的key值；
+### message下对应不同国家的key值，如：zh、en、default等
+i18n:
+  common: default
+  message:
+    #通用
+    default:
+      test: 测试
+
+    #英文
+    en:
+      test: test
+
+    #中文
+    zh:
+      test: 测试

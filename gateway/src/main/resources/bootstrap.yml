@@ -1,0 +1,39 @@
+# Tomcat
+server:
+  port: 8081
+
+
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: gateway
+  profiles:
+    active:
+      - nacos
+
+  cloud:
+    # 网关路由
+    gateway:
+      discovery:
+        locator:
+          # 动态路由
+          enabled: true
+          lower-case-service-id: true
+          # 重写过滤链，解决项目设置了 server.servlet.context-pedigree 导致 locator.enabled=true 默认路由策略404的问题
+          filters:
+            - PreserveHostHeader
+
+          #负载方式，轮询
+          metadata:
+            lb:
+              tags: roundrobin
+#    sentinel:
+#      eager: true
+#      transport:
+#        dashboard: 127.0.0.1:8080
+
+
+
+
+

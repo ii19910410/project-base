@@ -1,0 +1,40 @@
+@startuml
+class com.qiyoule.message.module.mail.api.MailApiController {
+- MailService mailService
++ Result send(MailQuery)
+}
+class com.qiyoule.message.module.mail.controller.auth.MailAdminController {
+- MailService mailService
++ Result send(MailQuery)
+}
+class com.qiyoule.message.module.mail.properties.MailProperties {
+- String name
+- String smtp
+- String port
+- String username
+- String password
+- String fromAddress
+- boolean ssl
+- boolean auth
+}
+class com.qiyoule.message.module.mail.service.impl.MailServiceImpl {
+- MailProperties mailProperties
+- void initMailClient(MailProperties)
++ MailClient getMailClient()
++ boolean send(MailQuery)
++ void sendAsync(MailQuery)
+}
+class com.qiyoule.message.module.mail.domain.query.MailQuery {
+- String mail
+- String title
+- String content
+}
+interface com.qiyoule.message.module.mail.service.MailService {
+~ MailClient getMailClient()
+~ boolean send(MailQuery)
+~ void sendAsync(MailQuery)
+}
+
+
+com.qiyoule.message.module.mail.service.MailService <|.. com.qiyoule.message.module.mail.service.impl.MailServiceImpl
+@enduml

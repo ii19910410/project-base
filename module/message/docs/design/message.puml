@@ -1,0 +1,105 @@
+@startuml
+class com.qiyoule.message.module.message.api.MessageApiController {
+- MessageService baseService
++ Result addOne(MessageQuery)
++ Result addBatch(ListQuery<MessageQuery>)
++ Result updateProcessed(String)
++ Result updateComplete(String)
++ Result removeByUid(String)
+}
+class com.qiyoule.message.module.message.controller.auth.MessageAdminController {
+- MessageService baseService
++ Result addOne(MessageQuery)
++ Result updateProcessed(String)
++ Result updateComplete(String)
++ Result removeByUid(String)
++ Result<MessageVo> queryByUid(String)
++ Result<MessageVo> queryCount(String)
++ Result<MessageVo> queryNotProcessCount(String)
++ Result<MessageVo> queryProcessingCount(String)
++ Result<MessageVo> queryProcessedCount(String)
++ Result<PageInfo<MessageVo>> queryPage(MessageQuery)
+}
+interface com.qiyoule.message.module.message.mapper.MessageMapper {
+}
+class com.qiyoule.message.module.message.domain.entity.Message {
+- {static} long serialVersionUID
+- Integer id
+- String uid
+- String title
+- String content
+- String notes
+- String type
+- String action
+- Integer status
+- String recipientId
+- String recipient
+- LocalDateTime receiptTime
+- String senderId
+- String sender
+- LocalDateTime sendTime
+- LocalDateTime updateTime
+}
+class com.qiyoule.message.module.message.service.impl.MessageServiceImpl {
++ void addBatch(List<MessageQuery>)
++ void updateByUid(String,MessageQuery)
++ void removeByUid(String)
++ Message getOneByUid(String)
++ int getCount(MessageQuery)
++ PageInfo<Message> getPage(MessageQuery)
+- Wrapper<Message> createBaseWrapper(MessageQuery)
+}
+class com.qiyoule.message.module.message.domain.query.MessageQuery {
+- String title
+- String content
+- String notes
+- String type
+- String action
+- Integer status
+- String recipientId
+- String recipient
+- String senderId
+- String sender
+- LocalDateTime updateTimeStart
+- LocalDateTime updateTimeEnd
+- LocalDateTime sendTimeStart
+- LocalDateTime sendTimeEnd
+- LocalDateTime recipientTimeStart
+- LocalDateTime recipientTimeEnd
+}
+class com.qiyoule.message.module.message.domain.vo.MessageVo {
+- Integer id
+- String uid
+- String title
+- String content
+- String notes
+- String type
+- String action
+- Integer status
+- String recipientId
+- String recipient
+- LocalDateTime receiptTime
+- String senderId
+- String sender
+- LocalDateTime sendTime
+- LocalDateTime updateTime
+}
+interface com.qiyoule.message.module.message.service.MessageService {
+~ void addOne(MessageQuery)
+~ void addBatch(List<MessageQuery>)
+~ void updateByUid(String,MessageQuery)
+~ void removeByUid(String)
+~ Message getOneByUid(String)
+~ int getCount(MessageQuery)
+~ PageInfo<Message> getPage(MessageQuery)
+}
+
+
+com.baomidou.mybatisplus.core.mapper.BaseMapper <|-- com.qiyoule.message.module.message.mapper.MessageMapper
+java.io.Serializable <|.. com.qiyoule.message.module.message.domain.entity.Message
+com.qiyoule.message.module.message.service.MessageService <|.. com.qiyoule.message.module.message.service.impl.MessageServiceImpl
+com.baomidou.mybatisplus.extension.service.impl.ServiceImpl <|-- com.qiyoule.message.module.message.service.impl.MessageServiceImpl
+com.qiyoule.common.core.domain.query.PageQuery <|-- com.qiyoule.message.module.message.domain.query.MessageQuery
+java.io.Serializable <|.. com.qiyoule.message.module.message.domain.vo.MessageVo
+com.baomidou.mybatisplus.extension.service.IService <|-- com.qiyoule.message.module.message.service.MessageService
+@enduml

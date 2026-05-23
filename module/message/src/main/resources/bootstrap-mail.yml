@@ -1,0 +1,11 @@
+
+## 邮箱配置
+mail:
+  name: 163
+  smtp: smtp.163.com
+  port: 465
+  username: test@163.com
+  password: test@163.com
+  fromAddress: test@163.com
+  ssl: true
+  auth: true

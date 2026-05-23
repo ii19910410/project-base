@@ -1,0 +1,28 @@
+#分布式事务配置，需要seata服务配合使用
+seata:
+  enabled: true
+  enable-auto-data-source-proxy: true
+  application-id: ${spring.application.nickname}
+  tx-service-group: my_tx_group
+  service:
+    vgroup-mapping:
+      my_tx_group: default
+  # 不使用注册中心和配置中心不加以下配置
+  config:
+    type: nacos
+    nacos:
+      server-addr: ${nacos.server-addr}
+      group: SEATA_GROUP
+      #namespace: 920f4e33-ad36-49f9-836c-ceb4daa26018
+      dataId: seataServer.properties
+      username: nacos
+      password: nacos
+  registry:
+    type: nacos
+    nacos:
+      application: seata-server
+      server-addr: ${nacos.server-addr}
+      #namespace: 920f4e33-ad36-49f9-836c-ceb4daa26018
+      dataId: seataServer.properties
+      username: nacos
+      password: nacos

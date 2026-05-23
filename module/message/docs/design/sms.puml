@@ -1,0 +1,64 @@
+@startuml
+class com.qiyoule.message.module.sms.domain.query.SmsSendMessageQuery {
+- List<String> phones
+- String message
+}
+class com.qiyoule.message.module.sms.listener.SmsConfigRefreshListener {
+- int count
+- String configName
+- String configGroup
+- NacosConfigManager nacosConfigManager
+- SmsService smsService
++ void init()
+- void listener()
+}
+class com.qiyoule.message.module.sms.listener.SmsConfigRefreshListener$SmsConfigChangeListener {
+- {static} String REFRESH_COUNT_PATH
++ void receiveConfigChange(ConfigChangeEvent)
+}
+class com.qiyoule.message.module.sms.service.impl.SmsServiceImpl {
+- {static} String ALIBABA
+- {static} String HUAWEI
+- {static} String YUNPIAN
+- {static} String TENCENT
+- {static} String UNI_SMS
+- {static} String JD_CLOUD
+- {static} String CLOOPEN
+- {static} String EMAY
+- {static} String CTYUN
+- {static} String NETEASE
+- {static} Map<String,SupplierType> SUPPLIER_TYPE_MAP
+- String enableName
++ void refreshConfig()
++ void sendMessage(List<String>,String)
++ void sendMessageAsync(List<String>,String)
+- SupplierType checkAndGetSupplierType()
+- SupplierType adaptAndGetSupplierType()
+}
+class com.qiyoule.message.module.sms.controller.auth.SmsAdminController {
+- SmsService smsService
++ Result sendMessage(SmsSendMessageQuery)
++ Result sendMessageAsync(SmsSendMessageQuery)
++ Result sendMessageBatch(SmsSendMessageQuery)
++ Result sendMessageBatchAsync(SmsSendMessageQuery)
+}
+class com.qiyoule.message.module.sms.api.SmsApiController {
+- SmsService smsService
++ Result sendMessage(SmsSendMessageQuery)
++ Result sendMessageAsync(SmsSendMessageQuery)
++ Result sendMessageBatch(SmsSendMessageQuery)
++ Result sendMessageBatchAsync(SmsSendMessageQuery)
+}
+interface com.qiyoule.message.module.sms.service.SmsService {
+~ void refreshConfig()
+~ void sendMessage(String,String)
+~ void sendMessage(List<String>,String)
+~ void sendMessageAsync(String,String)
+~ void sendMessageAsync(List<String>,String)
+}
+
+
+com.qiyoule.message.module.sms.listener.SmsConfigRefreshListener +.. com.qiyoule.message.module.sms.listener.SmsConfigRefreshListener$SmsConfigChangeListener
+com.qiyoule.message.module.sms.listener.AbstractConfigChangeListener <|-- com.qiyoule.message.module.sms.listener.SmsConfigRefreshListener$SmsConfigChangeListener
+com.qiyoule.message.module.sms.service.SmsService <|.. com.qiyoule.message.module.sms.service.impl.SmsServiceImpl
+@enduml

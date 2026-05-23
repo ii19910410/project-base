@@ -1,0 +1,29 @@
+项目结构介绍：
+project-base： 根目录
+-- common： 通用
+---- core： 核心组件，包含常用工具，常量，枚举等；（引用：必须）
+---- feign： feign远程服务组件，包含各功能模块对外提供的feign类，在微服务模式下且需要调用远程对象时可以引用；（引用：微服务模式且需要远程调用）
+---- security： web安全组件，包含web访问控制，使用spring-security和jwt方式，并提供全局访问控制和个性访问控制扩展；（引用：权限控制必须）
+---- swagger：swagger接口组件，包含swagger统一相关配置，需要提供相关功能时引用（引用：swagger控制）；
+---- web： web统一配置组件，包含springboot web相关配置（如：nacos config、微服务模式下：seata、nacos 、feign），全局错误异常控制，接口统一返回类定义，统一错误码，i18n国际化处理，业务上下文管理；（引用：必须）
+-- domain： 数据域组
+--- domain-common: 通用域包，包含各功能模块所有对外的查询类，如DTO、Vo类等，微服务模式下使用；（引用：微服务模式必须）
+-- gateway： 网关，网关配置与swagger集成等；（引用：微服务模式）
+-- orm： 数据库映射工具
+---- mybatis：mybatis组件，包含相关配置；（引用：使用mysql数据）
+
+
+-- module：系统功能模块
+---- base： 系统基础功
+----
+
+模块介绍：
+-- nacos config： 在web组件中集成了nacos config，会监听功能模块配置的项目配置文件名，当nacos有所改版可刷新配置（需做热更新处理）;
+-- 统一web返回：在web组件中定义了接口统一返回格式，详见result包内；
+-- 统一全局错误处理：对web错误进行了全局处理，如未知异常，参数错误等，详见result包内全局错误处理类；
+-- i18n国际化：在web组件的i18n包内，提供统一的国际化处理，引入nacos config的模式，可通过nacos动态控制国际化配置，若没有提供nacos config，需要在各功能模块的resources目录中配置i18n，参见web的resources的i18n目录；
+-- 错误码： 在web组件中的apicode包内，提供常用的错误相关错误配置，并提供i18n控制；
+-- security：安全组件，集成springboot security采用jwt方式进行校验，扩展了配置功能，可通过SecurityDynamicConfigurer接口扩展功能模块个性配置，默认配置在BaseSecurityConfig中类中，默认放行：/druid,/unlogin,/share,/test
+-- seata:
+    注意：
+        1. 使用AT模式做分布式事物时，只能在分布式事务发起的微服务节点方法中抛出异常才能事物回滚，且可回滚该节点调用的其它节点的事物；经测试若发起节点方法没有异常，被调用节点发生异常也不会回滚事物；

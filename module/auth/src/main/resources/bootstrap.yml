@@ -1,0 +1,28 @@
+# Tomcat
+server:
+  port: 9981
+  servlet:
+    context-path: /auth
+
+
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: auth
+  profiles:
+    active:
+      - nacos
+      - i18n
+      - web
+      - swagger
+#      - seata
+      - cache
+      - common
+      - security
+      - mybaits
+      - dev
+
+
+
+

@@ -1,0 +1,35 @@
+
+# 熔断器配置
+feign:
+  circuitbreaker:
+    enabled: true
+  hystrix:
+    enabled: true
+  okhttp:
+    enabled: true
+  # 替换feign自带的http工具，规避java.io.IOException: Incomplete output stream错误
+  httpclient:
+    enabled: true
+  client:
+    config:
+      default:
+        # 超时时间配置
+        connectTimeout: 100000
+        readTimeout: 100000
+  compression:
+    request:
+      enabled: true
+    response:
+      enabled: true
+
+# hystrix 配置
+hystrix:
+  command:
+    default:
+      execution:
+        isolation:
+          strategy: SEMAPHORE
+          thread:
+            timeoutInMilliseconds: 60000
+  shareSecurityContext: true
+

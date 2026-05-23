@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>module</artifactId>
+        <groupId>com.qiyoule</groupId>
+        <version>1.0.0</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>message</artifactId>
+
+
+    <dependencies>
+
+        <!-- 短信，参见sms4j -->
+        <dependency>
+            <groupId>org.dromara.sms4j</groupId>
+            <artifactId>sms4j-spring-boot-starter</artifactId>
+            <version>2.2.0</version>
+        </dependency>
+        <!-- 邮箱 -->
+        <dependency>
+            <groupId>org.dromara.sms4j</groupId>
+            <artifactId>sms4j-Email-core</artifactId>
+            <version>2.2.0</version>
+        </dependency>
+
+        <!-- 项目依赖 -->
+        <dependency>
+            <groupId>com.qiyoule</groupId>
+            <artifactId>mybaits</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.qiyoule</groupId>
+            <artifactId>web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.qiyoule</groupId>
+            <artifactId>plugs.cache</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.qiyoule</groupId>
+            <artifactId>security</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.qiyoule</groupId>
+            <artifactId>domain-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.qiyoule</groupId>
+            <artifactId>swagger</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

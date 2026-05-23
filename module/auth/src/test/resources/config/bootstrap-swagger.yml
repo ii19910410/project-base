@@ -1,0 +1,5 @@
+#解决swagger3.0 documentationPluginsBootstrapper 空指针异常
+spring:
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER

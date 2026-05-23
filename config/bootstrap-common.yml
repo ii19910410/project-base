@@ -1,0 +1,8 @@
+
+#分页配置
+pagehelper:
+  helper-dialect: mysql
+  # 分页合理化设置，若设置为true则会检查分页数(pageNum)是否合理，即pageNum是否大于总数，若是则pageNum无效
+  reasonable: false
+  support-methods-arguments: true
+  params: count=countsql

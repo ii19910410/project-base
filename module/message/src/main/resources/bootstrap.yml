@@ -1,0 +1,30 @@
+# Tomcat
+server:
+  port: 9987
+  servlet:
+    context-path: /message
+
+
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: message
+  profiles:
+    active:
+      - nacos
+      - i18n
+      - web
+      - swagger
+#      - seata
+      - cache
+      - common
+      - security
+      - sms
+      - mail
+      - mybaits
+      - dev
+
+
+
+

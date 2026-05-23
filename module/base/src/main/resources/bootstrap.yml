@@ -1,0 +1,26 @@
+# Tomcat
+server:
+  port: 9988
+  servlet:
+    context-path: /base
+
+
+# Spring
+spring:
+  application:
+    # 应用名称
+    name: base
+  profiles:
+    active:
+      - nacos
+      - i18n
+      - web
+      - swagger
+#      - seata
+      - common
+      - security
+      - cache
+      - captcha
+      - dev
+
+

@@ -1,0 +1,10 @@
+
+#### 验证码配置
+captcha:
+  mail:
+    title: 验证码到了
+    template: 【启优乐】您的验证码为{captcha}，五分钟内有效
+    length: 4
+  sms:
+    template: 【启优乐】您的验证码为{captcha}，五分钟内有效
+    length: 4

@@ -1,0 +1,19 @@
+## nacos config 必须写在bootstrap配置文件中，不能写在application配置文件中，application在bootstrap后加载，配置信息将不会生效
+## nacos config 必须写在bootstrap配置文件中，不能写在application配置文件中，application在bootstrap后加载，配置信息将不会生效
+## nacos config 必须写在bootstrap配置文件中，不能写在application配置文件中，application在bootstrap后加载，配置信息将不会生效
+
+nacos:
+  server-addr: 127.0.0.1:8848
+
+spring:
+  cloud:
+    nacos:
+      config:
+        server-addr: ${nacos.server-addr}
+        group: qiyoule.v1
+        file-extension: yaml
+        enabled: true
+        refresh-enabled: true
+      discovery:
+        group: qiyoule.v1
+        server-addr: ${nacos.server-addr}

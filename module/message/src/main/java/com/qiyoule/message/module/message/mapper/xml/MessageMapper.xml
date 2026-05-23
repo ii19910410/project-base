@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.qiyoule.message.module.message.mapper.MessageMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.qiyoule.message.module.message.domain.entity.Message">
+        <id column="id" property="id" />
+        <result column="uid" property="uid" />
+        <result column="title" property="title" />
+        <result column="content" property="content" />
+        <result column="notes" property="notes" />
+        <result column="type" property="type" />
+        <result column="action" property="action" />
+        <result column="status" property="status" />
+        <result column="recipient_id" property="recipientId" />
+        <result column="recipient" property="recipient" />
+        <result column="receipt_time" property="receiptTime" />
+        <result column="sender_id" property="senderId" />
+        <result column="sender" property="sender" />
+        <result column="send_time" property="sendTime" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id ,uid , title, content, notes, type, action, status, recipient_id, recipient, receipt_time, sender_id, sender, send_time, update_time
+    </sql>
+
+</mapper>

@@ -1,0 +1,274 @@
+@startuml
+class com.qiyoule.base.module.captcha.domain.query.MailCaptchaQuery {
+- String mail
+- String captcha
+}
+class com.qiyoule.base.module.captcha.controller.share.RotationCaptchaShareController {
+- RotationCaptchaProvider rotationCaptchaProvider
++ void get(ImageCaptchaBaseQuery)
++ Result getBase64(ImageCaptchaBaseQuery)
++ Result valid(int)
++ Result validAndGetCertificate(int)
+}
+class com.qiyoule.base.module.captcha.service.impl.CacheCaptchaRecorderServiceImpl {
+- SecondLevelCacheService secondLevelCacheService
+- {static} long TIMEOUT_MILLISECONDS_MIN_VALUE
++ boolean record(String,ContentWrapper<T>)
++ boolean remove(String)
++ T get(String)
+}
+class com.qiyoule.base.module.captcha.controller.share.OrderCaptchaShareController {
+- OrderCaptchaProvider orderCaptchaProvider
++ Result getBase64(ImageCaptchaBaseQuery)
++ Result valid(OrderCaptchaQuery)
++ Result validAndGetCertificate(OrderCaptchaQuery)
+}
+class com.qiyoule.base.module.captcha.provider.impl.SmsCaptchaProvider {
+- SmsFeignService smsFeignService
+- CaptchaRecorderService captchaRecorderService
+- SmsCaptchaProperties smsCaptchaProperties
+- {static} String TEMPLATE_CAPTCHA_NAME
+- {static} Character[] TEMPALTE_REPLANCHE_PREFIX
+- {static} Character[] TEMPLATE_REPLANCHE_SUFFIX
+- BaseCaptchaConfig config
++ BaseCaptchaConfig getConfig()
++ String generate(CaptchaConsumer,BaseCaptchaConfig)
++ boolean valid(CaptchaConsumer,String)
+- String parseAndGetMessage(String,String)
+}
+class com.qiyoule.base.module.captcha.provider.impl.MailCaptchaProvider {
+- MailFeignService mailFeignService
+- CaptchaRecorderService captchaRecorderService
+- MailCaptchaProperties mailCaptchaProperties
+- {static} String TEMPLATE_CAPTCHA_NAME
+- {static} Character[] TEMPALTE_REPLANCHE_PREFIX
+- {static} Character[] TEMPLATE_REPLANCHE_SUFFIX
+- BaseCaptchaConfig config
++ BaseCaptchaConfig getConfig()
++ String generate(CaptchaConsumer,BaseCaptchaConfig)
++ boolean valid(CaptchaConsumer,String)
+- String parseAndGetMessage(String,String)
+}
+class com.qiyoule.base.module.captcha.domain.CaptchaConsumer {
+- String id
+- String ip
+- long requestTimestamp
+}
+class com.qiyoule.base.module.captcha.controller.share.SmsCaptchaShareController {
+- SmsCaptchaProvider smsCaptchaProvider
++ Result get(SmsCaptchaQuery)
++ Result valid(SmsCaptchaQuery)
++ Result validAndGetCertificate(SmsCaptchaQuery)
+}
+class com.qiyoule.base.module.captcha.provider.impl.ArithmeticCaptchaProvider {
+- CaptchaRecorderService captchaRecorderService
+- BaseCaptchaConfig config
++ BaseCaptchaConfig getConfig()
++ byte[] generate(CaptchaConsumer,BaseCaptchaConfig)
++ boolean valid(CaptchaConsumer,String)
+}
+class com.qiyoule.base.module.captcha.controller.share.JigsawCaptchaShareController {
+- JigsawCaptchaProvider jigsawCaptchaProvider
++ Result getBase64(ImageCaptchaBaseQuery)
++ Result valid(int,int)
++ Result validAndGetCertificate(int,int)
+}
+class com.qiyoule.base.module.captcha.config.BaseCaptchaConfig {
+# String locale
+# String backgroundColor
+# String color
+# Integer length
+# String characterEncoding
+# Long timeoutMillis
+# Integer width
+# Integer height
+# Double fuzzyRate
+# Integer easyRate
+}
+class com.qiyoule.base.module.captcha.domain.query.OrderCaptchaQuery {
+- List<Point> orders
+}
+class com.qiyoule.base.module.captcha.controller.share.TextCaptchaShareController {
+- TextCaptchaProvider textCaptchaProvider
++ void get(ImageCaptchaBaseQuery)
++ Result getBase64(ImageCaptchaBaseQuery)
++ Result valid(String)
++ Result validAndGetCertificate(String)
+}
+class com.qiyoule.base.module.captcha.domain.query.SmsCaptchaQuery {
+- String phone
+- String captcha
+}
+interface com.qiyoule.base.module.captcha.config.CaptchaConfig {
+}
+interface com.qiyoule.base.module.captcha.provider.CaptchaProvider {
+~ C getConfig()
+~ R generate(CaptchaConsumer)
+~ R generate(CaptchaConsumer,C)
+~ boolean valid(CaptchaConsumer,P)
+~ String validAndGenerateCertificate(CaptchaConsumer,P)
+}
+class com.qiyoule.base.module.captcha.domain.query.ImageCaptchaBaseQuery {
+- Integer width
+- Integer height
+}
+class com.qiyoule.base.module.captcha.config.JigsawCaptchaConfig {
+}
+class com.qiyoule.base.module.captcha.service.impl.MapCaptchaRecorderServiceImpl {
+- Map<String,CaptchaRecorderService.ContentWrapper> map
++ boolean record(String,ContentWrapper)
++ boolean remove(String)
++ T get(String)
+}
+class com.qiyoule.base.module.captcha.util.CaptchaUtil {
++ {static} String intCoode(int)
++ {static} byte[] transformBytes(Captcha)
++ {static} BaseCaptchaConfig toBaseCaptchaConfig(ImageCaptchaBaseQuery)
++ {static} JigsawCaptchaConfig toJigsawCaptchaConfig(ImageCaptchaBaseQuery)
+}
+class com.qiyoule.base.module.captcha.controller.share.ArithmeticCaptchaShareController {
+- ArithmeticCaptchaProvider arithmeticCaptchaProvider
++ void get(ImageCaptchaBaseQuery)
++ Result getBase64(ImageCaptchaBaseQuery)
++ Result valid(String)
++ Result validAndGetCertificate(String)
+}
+class com.qiyoule.base.module.captcha.provider.impl.TextCaptchaProvider {
+- CaptchaRecorderService captchaRecorderService
+- BaseCaptchaConfig config
++ BaseCaptchaConfig getConfig()
++ byte[] generate(CaptchaConsumer,BaseCaptchaConfig)
++ boolean valid(CaptchaConsumer,String)
+- Captcha i18n(CaptchaConsumer,BaseCaptchaConfig)
+}
+class com.qiyoule.base.module.captcha.controller.share.MailCaptchaShareController {
+- MailCaptchaProvider mailCaptchaProvider
++ Result get(MailCaptchaQuery)
++ Result valid(MailCaptchaQuery)
++ Result validAndGetCertificate(MailCaptchaQuery)
+}
+class com.qiyoule.base.module.captcha.util.CaptchaConsumerUtil {
++ {static} CaptchaConsumer create(String,String)
+}
+class com.qiyoule.base.module.captcha.provider.impl.JigsawCaptchaProvider {
+- CaptchaRecorderService captchaRecorderService
++ {static} Integer POINT_GRACE
+- JigsawCaptchaConfig config
++ JigsawCaptchaConfig getConfig()
++ JigsawCaptcha generate(CaptchaConsumer,JigsawCaptchaConfig)
+- boolean validImageWidthAndHeight(int,int)
++ boolean valid(CaptchaConsumer,Point)
++ String validAndGenerateCertificate(CaptchaConsumer,Point)
+}
+class com.qiyoule.base.module.captcha.properties.MailCaptchaProperties {
+- String title
+- String template
+- int length
+}
+class com.qiyoule.base.module.captcha.properties.SmsCaptchaProperties {
+- String template
+- int length
+}
+class com.qiyoule.base.module.captcha.provider.impl.OrderCaptchaProvider {
+- CaptchaRecorderService captchaRecorderService
+- BaseCaptchaConfig config
++ {static} Integer GRACE
++ BaseCaptchaConfig getConfig()
++ OrderCaptcha generate(CaptchaConsumer,BaseCaptchaConfig)
++ boolean valid(CaptchaConsumer,OrderCaptchaQuery)
++ String validAndGenerateCertificate(CaptchaConsumer,OrderCaptchaQuery)
+- ImageUtil.PointText randomPointText(String,int,int)
+- String randomGenerateTextInBigLetter(int)
+}
+class com.qiyoule.base.module.captcha.domain.JigsawCaptcha {
+- String originalImageBase64
+- String jigsawImageBase64
+}
+class com.qiyoule.base.module.captcha.domain.OrderCaptcha {
+- String originalImageBase64
+- String orderContents
+}
+class com.qiyoule.base.module.captcha.provider.impl.RotationCaptchaProvider {
+- CaptchaRecorderService captchaRecorderService
+- {static} int MAX_ANGLE
+- {static} int MIN_ANGLE
++ {static} Integer ANGLE_GRACE
+- BaseCaptchaConfig config
++ BaseCaptchaConfig getConfig()
++ byte[] generate(CaptchaConsumer,BaseCaptchaConfig)
++ boolean valid(CaptchaConsumer,Integer)
+}
+class com.qiyoule.base.module.captcha.util.ImageUtil {
+- {static} int FONT_HEIGHT
+- {static} String IMAGE_TYPE
++ {static} BufferedImage base64ToImageDefaultNull(String)
++ {static} byte[] imageToByteArray(BufferedImage)
++ {static} byte[] imageToByteArray(BufferedImage,String)
++ {static} String imageToBase64(BufferedImage)
++ {static} String imageToBase64(BufferedImage,String)
++ {static} BufferedImage rotateImage(BufferedImage,int)
++ {static} BufferedImage cropCircularImage(BufferedImage)
++ {static} BufferedImage generateImage(int,int)
+- {static} void randomImageContent(Graphics2D,int,int)
++ {static} BufferedImage generateImageAndSetPointText(int,int,List<PointText>)
+- {static} Color randomColor()
+}
+class com.qiyoule.base.module.captcha.util.ImageUtil$PointText {
+- String text
+- int x
+- int y
+}
+class com.qiyoule.base.module.captcha.controller.share.CaptchaCertificateShareController {
++ Result valid(String)
++ Result validAndGetContent(String)
+}
+class com.qiyoule.base.module.captcha.util.JigsawCaptchaUtils {
+- {static} Map<Integer,String> SLIDING_BLOCK_CACHE
+- {static} String SLIDING_BLOCK_IMAGE_PATH
++ {static} BufferedImage randomGetSlidingBlockImage()
++ {static} BufferedImage pictureCut(BufferedImage,BufferedImage,int,int)
++ {static} Point generateJigsawPoint(int,int,int,int)
+- {static} void cutByTemplate(BufferedImage,BufferedImage,BufferedImage,int,int)
+- {static} void readPixel(BufferedImage,int,int,int[])
+- {static} void fillMatrix(int[][],int[])
+- {static} int avgMatrix(int[][])
+- {static} void loadSlidingBlockImages()
+}
+interface com.qiyoule.base.module.captcha.service.CaptchaRecorderService {
+~ long DEFAULT_TIMEOUT
+~ int DEFAULT_TIMEOUT_COUNT
+~ long getDefaultTimeout()
+~ int getDefaultTimeoutCount()
+~ boolean record(String,T)
+~ boolean record(String,T,long)
+~ boolean record(String,T,long,int)
+~ boolean record(String,ContentWrapper<T>)
+~ boolean remove(String)
+~ T get(String)
+~ T validAndGet(String,ContentWrapper<T>)
+~ T getAndRemove(String)
+~ boolean isTimeout(ContentWrapper<T>)
+}
+class com.qiyoule.base.module.captcha.service.CaptchaRecorderService$ContentWrapper {
+~ Long startTimeMills
+~ Integer readCount
+~ Integer timeoutCount
+~ Long timeoutMills
+~ T content
+}
+
+
+com.qiyoule.base.module.captcha.service.CaptchaRecorderService <|.. com.qiyoule.base.module.captcha.service.impl.CacheCaptchaRecorderServiceImpl
+com.qiyoule.base.module.captcha.provider.CaptchaProvider <|.. com.qiyoule.base.module.captcha.provider.impl.SmsCaptchaProvider
+com.qiyoule.base.module.captcha.provider.CaptchaProvider <|.. com.qiyoule.base.module.captcha.provider.impl.MailCaptchaProvider
+com.qiyoule.base.module.captcha.provider.CaptchaProvider <|.. com.qiyoule.base.module.captcha.provider.impl.ArithmeticCaptchaProvider
+com.qiyoule.base.module.captcha.config.CaptchaConfig <|.. com.qiyoule.base.module.captcha.config.BaseCaptchaConfig
+com.qiyoule.base.module.captcha.config.BaseCaptchaConfig <|-- com.qiyoule.base.module.captcha.config.JigsawCaptchaConfig
+com.qiyoule.base.module.captcha.service.CaptchaRecorderService <|.. com.qiyoule.base.module.captcha.service.impl.MapCaptchaRecorderServiceImpl
+com.qiyoule.base.module.captcha.provider.CaptchaProvider <|.. com.qiyoule.base.module.captcha.provider.impl.TextCaptchaProvider
+com.qiyoule.base.module.captcha.provider.CaptchaProvider <|.. com.qiyoule.base.module.captcha.provider.impl.JigsawCaptchaProvider
+com.qiyoule.base.module.captcha.provider.CaptchaProvider <|.. com.qiyoule.base.module.captcha.provider.impl.OrderCaptchaProvider
+com.qiyoule.base.module.captcha.provider.CaptchaProvider <|.. com.qiyoule.base.module.captcha.provider.impl.RotationCaptchaProvider
+com.qiyoule.base.module.captcha.util.ImageUtil +.. com.qiyoule.base.module.captcha.util.ImageUtil$PointText
+com.qiyoule.base.module.captcha.service.CaptchaRecorderService +.. com.qiyoule.base.module.captcha.service.CaptchaRecorderService$ContentWrapper
+@enduml
